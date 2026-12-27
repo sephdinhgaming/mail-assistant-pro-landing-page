@@ -1,6 +1,7 @@
-import {ArrowLeft, ArrowRight, Check, Download, FolderArchive, FolderOpen, Lock} from 'lucide-react';
+import {ArrowLeft, ArrowRight, Check, Copy, Download, FolderArchive, FolderOpen, Lock, Mail} from 'lucide-react';
 import {useEffect, useState} from 'react';
 import {
+  decodeAuthorEmail,
   detectUserPlatform,
   FREE_RELEASE_BUILDS,
   PlatformId,
@@ -19,7 +20,8 @@ const PLATFORMS: {id: PlatformId; label: string}[] = [
 export function DownloadsPage({onNavigateHome}: DownloadsPageProps) {
   const [detectedPlatform, setDetectedPlatform] = useState<PlatformId>('macos');
   const [selectedPlatform, setSelectedPlatform] = useState<PlatformId>('macos');
-  const [downloadFeedback, setDownloadFeedback] = useState<PlatformId | null>(null);
+  const [revealedEmail, setRevealedEmail] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     const detected = detectUserPlatform();
@@ -31,17 +33,20 @@ export function DownloadsPage({onNavigateHome}: DownloadsPageProps) {
 
   const handleSelectPlatform = (platform: PlatformId) => {
     setSelectedPlatform(platform);
-    setDownloadFeedback(null);
   };
 
-  const handleFreeDownload = () => {
-    setDownloadFeedback(activeBuild.id);
+  const handleRevealEmail = () => {
+    setRevealedEmail(decodeAuthorEmail());
   };
 
-  const handleScrollToContact = () => {
-    const element = document.getElementById('contact-author');
-    if (element) {
-      element.scrollIntoView({behavior: 'smooth', block: 'start'});
+  const handleCopyEmail = async () => {
+    if (!revealedEmail) return;
+    try {
+      await navigator.clipboard.writeText(revealedEmail);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
     }
   };
 
@@ -186,29 +191,13 @@ export function DownloadsPage({onNavigateHome}: DownloadsPageProps) {
                 ) : (
                   <button
                     type="button"
-                    onClick={handleFreeDownload}
-                    className="inline-flex items-center gap-2.5 px-6 py-3 text-base font-medium text-white bg-[#1B5AE8] hover:bg-[#1448C4] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B5AE8]"
+                    disabled
+                    className="inline-flex items-center gap-2.5 px-6 py-3 text-base font-medium text-[#5C5A55] bg-[#F1EEE8] border border-black/[0.08] rounded-lg whitespace-nowrap shrink-0 cursor-not-allowed"
                   >
-                    <Download className="w-4 h-4" />
-                    <span>Download Free for {activeBuild.label}</span>
+                    <span>Coming Soon</span>
                   </button>
                 )}
               </div>
-
-              {downloadFeedback === activeBuild.id && !activeBuild.downloadUrl && (
-                <div
-                  role="status"
-                  className="mt-5 rounded-xl bg-[#F1EEE8] border border-black/[0.09] p-4 text-sm text-[#141413] space-y-1.5"
-                >
-                  <div className="font-medium">
-                    {activeBuild.label} archive link coming right up
-                  </div>
-                  <p className="text-[#5C5A55] leading-relaxed">
-                    Once the direct release URL is attached, clicking above downloads the single
-                    zip archive to extract into your AI Harness folder.
-                  </p>
-                </div>
-              )}
 
               {/* Mac-style visual installation instruction */}
               <div className="mt-6 rounded-xl bg-[#FAF8F4] border border-black/[0.08] p-5">
@@ -298,17 +287,44 @@ export function DownloadsPage({onNavigateHome}: DownloadsPageProps) {
               <p className="text-xs text-white/75 mb-3">
                 Interested in early access or team details?
               </p>
-              <a
-                href="#contact-author"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleScrollToContact();
-                }}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium text-[#141413] bg-[#FAF8F4] hover:bg-white rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                <span>Contact Author</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
+              {!revealedEmail ? (
+                <button
+                  type="button"
+                  onClick={handleRevealEmail}
+                  aria-label="Reveal author email address"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium text-[#141413] bg-[#FAF8F4] hover:bg-white rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <Mail className="w-4 h-4" />
+                  <span>Email Author</span>
+                </button>
+              ) : (
+                <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-2 bg-white/[0.06] border border-white/20 rounded-lg">
+                  <a
+                    href={`mailto:${revealedEmail}`}
+                    className="font-mono text-sm text-[#8AB4FF] hover:underline whitespace-nowrap"
+                  >
+                    {revealedEmail}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    aria-label="Copy author email address"
+                    className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-[#141413] bg-[#FAF8F4] hover:bg-white rounded transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-emerald-700" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              )}
             </div>
           </section>
         </div>
