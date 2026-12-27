@@ -81,7 +81,7 @@ export function FinaleAndContact({
             <p className="text-sm text-[#5C5A55] leading-relaxed">
               Mail Assistant Pro is crafted by Khang Dinh.{' '}
               <a
-                href="https://github.com/Thesephi/mail-assistant-pro"
+                href="https://github.com/Thesephi/mail-assistant-pro/issues"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#1B5AE8] underline underline-offset-4 hover:text-[#1448C4] transition-colors"
@@ -94,12 +94,12 @@ export function FinaleAndContact({
 
           <div className="flex flex-wrap items-center gap-3">
             <a
-              href="https://github.com/thesephi"
+              href="https://github.com/Thesephi/mail-assistant-pro"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#141413] bg-white hover:bg-[#FAF8F4] border border-black/15 rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
-              <span>github.com/thesephi</span>
+              <span>github.com/Thesephi/mail-assistant-pro</span>
               <ExternalLink className="w-3.5 h-3.5 text-[#5C5A55]" />
             </a>
 
@@ -178,7 +178,7 @@ export function FinaleAndContact({
               Downloads
             </a>
             <a
-              href="https://github.com/thesephi"
+              href="https://github.com/Thesephi/mail-assistant-pro"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[#141413] transition-colors"
