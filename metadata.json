@@ -1,0 +1,6 @@
+{
+  "name": "Mail Assistant Pro",
+  "description": "Ask your inbox anything. An AI mail assistant that plugs into any AI harness and connects to any IMAP mailbox.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
