@@ -17,7 +17,7 @@ export const FREE_RELEASE_BUILDS: Record<PlatformId, PlatformBuild> = {
     id: 'macos',
     label: 'macOS',
     architecture: 'Universal (Apple Silicon & Intel)',
-    minimumOs: 'macOS 13 Ventura or newer',
+    minimumOs: 'macOS 14 Sonoma or newer',
     downloadUrl: 'https://dklabco.gumroad.com/l/mail-assistant-pro-mac-free',
   },
   windows: {
@@ -31,7 +31,7 @@ export const FREE_RELEASE_BUILDS: Record<PlatformId, PlatformBuild> = {
     id: 'linux',
     label: 'Linux',
     architecture: 'x86_64',
-    minimumOs: 'Ubuntu 22.04+ / Fedora 38+ / Arch',
+    minimumOs: 'Ubuntu 24.04+ / Fedora 43+ / Arch',
     downloadUrl: null,
   },
 };
