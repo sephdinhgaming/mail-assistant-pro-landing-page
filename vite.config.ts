@@ -27,6 +27,22 @@ export default defineConfig(() => {
           }
         },
       },
+      {
+        name: 'emit-downloads-route-html',
+        apply: 'build',
+        closeBundle(error?: Error): void {
+          if (error) {
+            return;
+          }
+          const distDir = path.resolve(__dirname, 'dist');
+          const indexHtml = path.join(distDir, 'index.html');
+          const downloadsDir = path.join(distDir, 'downloads');
+          if (fs.existsSync(indexHtml)) {
+            fs.mkdirSync(downloadsDir, {recursive: true});
+            fs.copyFileSync(indexHtml, path.join(downloadsDir, 'index.html'));
+          }
+        },
+      },
     ],
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.
