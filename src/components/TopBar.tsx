@@ -95,7 +95,7 @@ export function TopBar({currentPath, onNavigate}: TopBarProps) {
             onClick={() => handleLink('/downloads')}
             className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-[#1B5AE8] hover:bg-[#1448C4] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B5AE8]"
           >
-            Try Mail Assistant Pro
+            Get Mail Assistant Pro
           </button>
 
           <button
@@ -157,7 +157,7 @@ export function TopBar({currentPath, onNavigate}: TopBarProps) {
             onClick={() => handleLink('/downloads')}
             className="mt-1 w-full py-2.5 px-4 text-sm font-medium text-white bg-[#1B5AE8] hover:bg-[#1448C4] rounded-lg transition-colors cursor-pointer"
           >
-            Try Mail Assistant Pro
+            Get Mail Assistant Pro
           </button>
         </div>
       )}

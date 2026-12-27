@@ -153,7 +153,17 @@ export function FinaleAndContact({
               Mail Assistant Pro
             </span>
             <span aria-hidden="true">·</span>
-            <span>© {new Date().getFullYear()} Khang Dinh</span>
+            <span>
+              © {new Date().getFullYear()}{' '}
+              <a
+                href="https://khangdinh.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-inherit underline decoration-dotted underline-offset-4 hover:text-[#141413] transition-colors"
+              >
+                Khang Dinh
+              </a>
+            </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-5">
