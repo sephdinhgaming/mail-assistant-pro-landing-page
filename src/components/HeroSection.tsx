@@ -84,7 +84,7 @@ export function HeroSection({onNavigateDownloads}: HeroSectionProps) {
               onClick={onNavigateDownloads}
               className="inline-flex items-center gap-2.5 px-6 py-3 text-base font-medium text-white bg-[#1B5AE8] hover:bg-[#1448C4] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B5AE8]"
             >
-              <span>Try Mail Assistant Pro</span>
+              <span>Get Mail Assistant Pro</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 

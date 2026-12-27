@@ -12,7 +12,6 @@ export interface WorkflowSample {
     status: string;
     openQuestions: string[];
     actionItem: string;
-    noiseNote: string;
   };
 }
 
@@ -34,7 +33,6 @@ export const WORKFLOW_SAMPLES: WorkflowSample[] = [
         'Can you meet this weekend at 10am, presumably the usual place?',
       ],
       actionItem: 'Confirm the timing and meeting location.',
-      noiseNote: '12 marketing newsletters and automated notices were filtered out.',
     },
   },
   {
@@ -46,7 +44,7 @@ export const WORKFLOW_SAMPLES: WorkflowSample[] = [
     fetchLog: './run.command status',
     summary: {
       intro: 'Latest update from your Lark Mail inbox:',
-      topic: 'Re: Warehouse Dock 4 — Friday Pickup Window',
+      topic: 'Re: Warehouse Dock 4 - Friday Pickup Window',
       from: 'Minh Tran · Pacific Freight Dispatch',
       status: 'Confirmed with pending customs form',
       openQuestions: [
@@ -54,7 +52,6 @@ export const WORKFLOW_SAMPLES: WorkflowSample[] = [
         'Can your team attach the revised packing manifest before 17:00?',
       ],
       actionItem: 'Reply with your preferred dock slot and attach the signed manifest.',
-      noiseNote: '19 system notifications and CC digests were collapsed out of view.',
     },
   },
   {
@@ -73,7 +70,6 @@ export const WORKFLOW_SAMPLES: WorkflowSample[] = [
         'Keep the current 3-seat plan or consolidate before auto-renewal?',
       ],
       actionItem: 'Approve invoice #INV-4092 or downgrade seats before December 22.',
-      noiseNote: '34 retail promos and SaaS changelogs were filtered automatically.',
     },
   },
 ];
@@ -115,7 +111,7 @@ export const INBOX_FILTER_MESSAGES: InboxMessagePreview[] = [
   {
     id: 'm3',
     sender: 'Minh Tran · Pacific Freight',
-    subject: 'Friday Pickup Window — Dock 4',
+    subject: 'Friday Pickup Window - Dock 4',
     preview: 'Carrier assigned. Please confirm 08:30 vs 10:00 slot and send packing manifest.',
     mailbox: 'Lark Mail',
     time: '08:47',
@@ -127,7 +123,7 @@ export const INBOX_FILTER_MESSAGES: InboxMessagePreview[] = [
     id: 'm4',
     sender: 'CloudMart Updates',
     subject: 'Your weekly activity digest is ready',
-    preview: 'No action needed — 12 workspace notifications occurred while you were away.',
+    preview: 'No action needed - 12 workspace notifications occurred while you were away.',
     mailbox: 'Lark Mail',
     time: '08:15',
     classification: 'junk',
@@ -230,12 +226,12 @@ export const MAILBOX_OPTIONS: MailboxOption[] = [
     id: 'gmail',
     name: 'Gmail',
     hostPreview: 'imap.gmail.com:993',
-    description: 'Connects via standard IMAP app password—no sprawling third-party OAuth cloud permissions required.',
+    description: 'Connects via standard IMAP app password - no sprawling third-party OAuth cloud permissions required.',
   },
   {
     id: 'any-imap',
     name: 'Any IMAP Mailbox',
     hostPreview: 'mail.yourdomain.com:993',
-    description: 'Fastmail, Proton Bridge, Roundcube, Zoho, or self-hosted Dovecot—if it speaks IMAP, it works.',
+    description: 'Fastmail, Proton Bridge, Roundcube, Zoho, or self-hosted Dovecot - if it speaks IMAP, it works.',
   },
 ];

@@ -8,7 +8,7 @@ const STEPS = [
     title: 'Just ask.',
     subtitle: 'Type it the way you would say it.',
     detail:
-      'Use natural language inside Claude Work, ChatGPT, Mistral Vibe, or your local LLM harness—no rigid search operators required.',
+      'Use natural language inside Claude Work, ChatGPT, Mistral Vibe, or your local LLM harness - no rigid search operators required.',
   },
   {
     number: '02',
@@ -181,7 +181,6 @@ export function WorkflowSection() {
                       <span className="text-[#8AB4FF] font-medium">{sample.summary.actionItem}</span>
                     </div>
                   </div>
-                  <p className="text-xs text-white/60">{sample.summary.noiseNote}</p>
                 </div>
               )}
 

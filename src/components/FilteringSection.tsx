@@ -137,7 +137,7 @@ export function FilteringSection() {
                   Your Existing Model
                 </p>
                 <h3 className="font-serif text-2xl font-medium text-white mb-3 leading-snug">
-                  Ask with natural language—cloud or local.
+                  Ask with natural language - cloud or local.
                 </h3>
                 <p className="text-sm text-white/75 leading-relaxed">
                   Mail Assistant Pro does not force a separate subscription model. It uses the LLM
